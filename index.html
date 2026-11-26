@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Dayora | Personal Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-icon">✳</span><span>dayora<span class="brand-dot">.</span></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav>
+      <a href="#home" class="nav-item active"><span>⌂</span> Overview</a>
+      <a href="#tasks" class="nav-item"><span>☷</span> My Tasks</a>
+      <a href="#calendar" class="nav-item"><span>▦</span> Special Dates</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-tip"><div class="tip-icon">✦</div><h4>A little reminder</h4><p>Small steps every day lead to big achievements.</p></div>
+      <p class="side-footer">MADE FOR YOUR EVERYDAY ✨</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="top-date" id="todayDate"></p><h2>Your personal space</h2></div>
+      <div class="top-actions">
+        <button class="icon-button" id="notificationBtn" title="Enable notifications" aria-label="Enable notifications">♧</button>
+        <button class="icon-button" id="themeBtn" title="Change theme" aria-label="Change theme">☾</button>
+        <div class="avatar">D</div>
+      </div>
+    </header>
+
+    <section class="welcome-section" id="home">
+      <div class="welcome-content">
+        <span class="welcome-tag">✦ YOUR DAY, YOUR WAY</span>
+        <h1 id="greeting">Welcome back!</h1>
+        <p>Make today count. Organize your thoughts, manage your time and celebrate your little moments.</p>
+        <a href="#tasks" class="welcome-btn">Explore my tasks <span>→</span></a>
+      </div>
+      <div class="welcome-art"><div class="sun-orbit"><div class="sun">✦</div><span class="orbit-star star-one">✧</span><span class="orbit-star star-two">✦</span><span class="orbit-star star-three">✧</span></div><div class="art-caption">MAKE IT A GOOD DAY</div></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Total Tasks</span><span class="stat-icon purple">☷</span></div><h2 id="totalTasks">0</h2><p>All your activities</p></article>
+      <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><h2 id="completedTasks">0</h2><p>Tasks you've finished</p></article>
+      <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div><h2 id="pendingTasks">0</h2><p>Still to be done</p></article>
+      <article class="stat-card"><div class="stat-top"><span>Special Dates</span><span class="stat-icon pink">♡</span></div><h2 id="totalEvents">0</h2><p>Moments to remember</p></article>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-info"><div><span class="section-eyebrow">YOUR PRODUCTIVITY</span><h3>Task completion</h3></div><strong id="progressPercent">0%</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p id="progressMessage">Every task you complete is a step forward.</p>
+    </section>
+
+    <section class="content-section" id="tasks">
+      <div class="section-heading"><div><span class="section-eyebrow">STAY PRODUCTIVE</span><h2>My Tasks <span class="heading-star">✳</span></h2><p>Plan your work and get things done.</p></div></div>
+      <div class="panel task-form-panel">
+        <h3>＋ Create a new task</h3>
+        <form id="taskForm">
+          <div class="form-group"><label for="taskTitle">Task title *</label><input id="taskTitle" type="text" placeholder="What do you need to do?" maxlength="100" required></div>
+          <div class="form-group"><label for="taskDescription">Description</label><textarea id="taskDescription" rows="2" maxlength="500" placeholder="Add some details..."></textarea></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="taskDate">Starting date *</label><input id="taskDate" type="date" required></div>
+            <div class="form-group"><label for="taskTime">Starting time *</label><input id="taskTime" type="time" required></div>
+            <div class="form-group"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+            <div class="form-group"><label for="taskReminder">Remind me before</label><select id="taskReminder"><option value="1440">1 day before</option><option value="60" selected>1 hour before</option><option value="45">45 minutes before</option><option value="25">25 minutes before</option><option value="10">10 minutes before</option><option value="5">5 minutes before</option><option value="0">At starting time</option></select></div>
+          </div>
+          <button class="primary-btn" type="submit">＋ Add task</button>
+        </form>
+      </div>
+      <div class="task-list-header"><h3>Your activity list</h3><select id="taskFilter" class="filter-select" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="content-section" id="calendar">
+      <div class="section-heading"><div><span class="section-eyebrow">REMEMBER WHAT MATTERS</span><h2>Special Moments <span class="heading-star">♡</span></h2><p>Never forget a birthday, anniversary or special day.</p></div></div>
+      <div class="calendar-layout">
+        <div class="panel event-form-panel">
+          <div class="form-heading-icon">♡</div><h3>Save a special date</h3><p>Add a date worth remembering.</p>
+          <form id="eventForm">
+            <div class="form-group"><label for="eventTitle">Event name *</label><input id="eventTitle" type="text" placeholder="e.g. Mom's Birthday" maxlength="100" required></div>
+            <div class="form-group"><label for="eventType">Event type</label><select id="eventType"><option value="🎂">🎂 Birthday</option><option value="💍">💍 Anniversary</option><option value="🎉">🎉 Celebration</option><option value="❤️">❤️ Special Day</option><option value="⭐">⭐ Other</option></select></div>
+            <div class="form-group"><label for="eventDate">Date *</label><input id="eventDate" type="date" required></div>
+            <div class="form-group"><label for="eventReminder">Reminder</label><select id="eventReminder"><option value="1440">1 day before</option><option value="60">1 hour before</option><option value="0">On the day</option></select></div>
+            <label class="checkbox-label"><input type="checkbox" id="eventRecurring" checked><span>Repeat this date every year</span></label>
+            <button class="primary-btn save-date-btn" type="submit">♡ Save special date</button>
+          </form>
+        </div>
+        <div class="panel calendar-panel">
+          <div class="calendar-header"><div><span class="section-eyebrow">YOUR CALENDAR</span><h3 id="calendarMonth">Month Year</h3></div><div class="calendar-controls"><button type="button" id="prevMonth" class="calendar-arrow" aria-label="Previous month">‹</button><button type="button" id="nextMonth" class="calendar-arrow" aria-label="Next month">›</button></div></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i class="legend-event"></i> Special occasion</span><span><i class="legend-today"></i> Today</span></div>
+        </div>
+      </div>
+      <div class="upcoming-heading"><div><span class="section-eyebrow">DON'T MISS OUT</span><h3>Upcoming moments</h3></div></div>
+      <div class="events-list" id="eventsList"></div>
+    </section>
+
+    <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-icon">✳</span><span>dayora<span class="brand-dot">.</span></span></a><p>Organize your days. Celebrate your moments. ✨</p><span>© 2026 DAYORA</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="storage.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
